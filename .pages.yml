@@ -1,0 +1,122 @@
+media:
+  input: img
+  output: /img
+  categories: [image]
+  rename: safe
+
+content:
+  - name: products
+    label: Товари
+    icon: ShoppingBag01
+    type: file
+    path: data/products.json
+    fields:
+      - name: products
+        label: Товари
+        description: "Новий товар додавайте **в кінець списку**: останній товар бренду потрапляє в банер."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {brand} {name} — {color}"
+        fields:
+          - name: show
+            label: Показувати на сайті
+            description: "Вимкніть, поки товар у дорозі: покупці його не побачать. Увімкніть, коли товар приїде."
+            type: boolean
+            default: true
+          - name: brand
+            label: Бренд
+            type: string
+            required: true
+          - name: name
+            label: Назва моделі
+            type: string
+            required: true
+          - name: color
+            label: Колір
+            type: string
+          - name: cat
+            label: Категорія
+            type: select
+            default: Одяг
+            options:
+              values: [Взуття, Одяг, Аксесуари]
+          - name: price
+            label: Ціна, ₴
+            type: number
+            required: true
+          - name: sizes
+            label: Розміри
+            description: "Кількість **0** — розмір продано, він зникне з сайту. Для взуття можна вказати довжину устілки, наприклад «27.5 см»."
+            type: object
+            list:
+              collapsible: false
+            fields:
+              - name: size
+                label: Розмір
+                type: string
+              - name: qty
+                label: Кількість
+                type: number
+                default: 1
+              - name: cm
+                label: Устілка (для взуття)
+                type: string
+          - name: sizeTBD
+            label: Розмір ще невідомий
+            description: "Увімкніть, якщо розміри ще не вказані: на сайті буде «розмір уточнюйте»."
+            type: boolean
+            default: false
+          - name: photos
+            label: Фото
+            description: "Перше фото — головне. Порядок можна змінювати перетягуванням. Найкраще фото 3:4 (вертикальні)."
+            type: image
+            options:
+              multiple: { max: 20 }
+              unique: true
+          - name: hero
+            label: Фото для банера
+            description: "Необов'язково. Якщо порожньо — береться перше фото."
+            type: image
+          - name: tg
+            label: Посилання на допис у Telegram
+            description: "Наприклад https://t.me/vsolo_shop/61. Якщо порожньо — кнопки не буде."
+            type: string
+          - name: tgText
+            label: Текст кнопки Telegram
+            description: "Якщо порожньо — береться текст із «Налаштувань»."
+            type: string
+          - name: desc
+            label: Опис
+            description: "Жирний текст: оберніть слова в **зірочки** — `**так**`."
+            type: text
+          - name: feats
+            label: Характеристики
+            description: "Кожен пункт окремо. Жирний: `**так**`."
+            type: string
+            list: true
+          - name: id
+            label: Код для посилання
+            description: "Латиницею, без пробілів, напр. `nikecrew`. Не змінюйте в уже доданих товарах — інакше старі посилання перестануть працювати."
+            type: string
+
+  - name: settings
+    label: Налаштування
+    icon: Settings01
+    type: file
+    path: data/settings.json
+    fields:
+      - name: tgText
+        label: Текст кнопки Telegram (для всіх товарів)
+        type: string
+      - name: delivery
+        label: Доставка і Оплата
+        description: "Кожен пункт окремо. Жирний: `**так**`. Новий рядок усередині пункту — Enter."
+        type: text
+        list: true
+      - name: returns
+        label: Обмін і повернення
+        description: "Кожен пункт окремо. Жирний: `**так**`. Новий рядок усередині пункту — Enter."
+        type: text
+        list: true
