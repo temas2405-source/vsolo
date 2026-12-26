@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSOLO — посилання</title>
+<meta name="description" content="VSOLO — оригінальні чоловічі речі з США та Європи. Наявність, Telegram, Instagram, TikTok.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VSOLO">
+<meta property="og:title" content="VSOLO — оригінальні речі з США та Європи">
+<meta property="og:description" content="Наявність, замовлення та соцмережі VSOLO в одному місці.">
+<meta property="og:image" content="https://vsolo.pages.dev/og.jpg">
+<meta property="og:url" content="https://vsolo.pages.dev/links">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#111;--mute:#6f6f6f;--line:#111}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 Montserrat,Arial,sans-serif;min-height:100svh;display:flex;justify-content:center}
+main{width:100%;max-width:480px;padding:48px 20px calc(36px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
+.ava{width:112px;height:112px;border-radius:50%;background:#111;display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;letter-spacing:.14em;padding-left:.14em}
+h1{margin:18px 0 4px;font-size:30px;font-weight:900;letter-spacing:.14em;padding-left:.14em}
+.sub{margin:0 0 6px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;text-align:center}
+.sub2{margin:0 0 26px;color:var(--mute);font-size:14px;text-align:center}
+nav{width:100%;display:grid;gap:12px}
+a.btn{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;min-height:76px;padding:12px 14px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .12s,background .12s,color .12s}
+a.btn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+a.btn .t{text-align:center;display:grid;gap:2px}
+a.btn b{font-size:17px;font-weight:700}
+a.btn span{font-size:13px;color:var(--mute)}
+a.btn.main{background:#111;color:#fff}
+a.btn.main span{color:#bdbdbd}
+a.btn:active{transform:scale(.98)}
+@media(hover:hover){a.btn:not(.main):hover{background:#111;color:#fff}a.btn:not(.main):hover span{color:#bdbdbd}}
+.foot{margin-top:28px;font-size:13px;line-height:1.5;color:var(--mute);text-align:center;max-width:320px}
+.foot b{color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="ava">VSOLO</div>
+  <h1>VSOLO</h1>
+  <p class="sub">Оригінальні чоловічі речі</p>
+  <p class="sub2">Одяг, взуття та аксесуари з США та Європи</p>
+  <nav>
+    <a class="btn main" href="https://vsolo.pages.dev/">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <div class="t"><b>Сайт наявності</b><span>Усі речі, розміри та ціни</span></div><i></i>
+    </a>
+    <a class="btn" href="https://t.me/vsolo_shop">
+      <svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 4 3z"/><path d="m9 13 8-6"/></svg>
+      <div class="t"><b>Telegram-канал</b><span>Нові надходження та огляди</span></div><i></i>
+    </a>
+    <a class="btn" id="igBtn" href="https://www.instagram.com/vsolo.store/">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+      <div class="t"><b>Instagram</b><span>@vsolo.store</span></div><i></i>
+    </a>
+    <a class="btn" href="https://www.tiktok.com/@vsolostore">
+      <svg viewBox="0 0 24 24"><path d="M14.5 2v13.5a4.5 4.5 0 1 1-4.5-4.5"/><path d="M14.5 2c.6 3.3 2.8 5.2 6 5.4"/></svg>
+      <div class="t"><b>TikTok</b><span>Огляди та образи</span></div><i></i>
+    </a>
+  </nav>
+  <p class="foot">Не відкривається посилання?<br>Натисніть <b>⋯</b> (три крапки) у правому верхньому куті та оберіть <b>«Відкрити в браузері»</b>.</p>
+</main>
+<script>
+(function(){
+  var a=document.getElementById('igBtn'),u='vsolo.store',web='https://www.instagram.com/'+u+'/',ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),and=/Android/i.test(ua);
+  if(!ios&&!and)return;
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var gone=false,h=function(){if(document.hidden)gone=true};
+    document.addEventListener('visibilitychange',h);
+    window.addEventListener('pagehide',function(){gone=true});
+    if(and){location.href='intent://instagram.com/_u/'+u+'/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url='+encodeURIComponent(web)+';end';}
+    else{location.href='instagram://user?username='+u;}
+    setTimeout(function(){if(!gone&&!document.hidden)location.href=web},1500);
+  });
+})();
+</script>
+</body>
+</html>

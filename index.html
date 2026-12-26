@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSOLO — наявність</title>
+<meta name="description" content="Оригінальні чоловічі речі з США та Європи: наявність, розміри й ціни. Обери річ і напиши менеджеру в Telegram або Instagram.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VSOLO">
+<meta property="og:title" content="VSOLO — наявність">
+<meta property="og:description" content="Оригінальні чоловічі речі з США та Європи. Усе, що зараз є в наявності, — розміри, ціни, замовлення в один клік.">
+<meta property="og:image" content="https://vsolo.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://vsolo.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="claude:search" content="Мобільний каталог наявності магазину оригінальних чоловічих речей VSOLO у мінімалістичному чорно-білому стилі. Людина гортає банери брендів, новинки й товари в наявності, фільтрує за категорією і розміром, відкриває товар, обирає розмір і пише менеджеру в Telegram або Instagram з уже скопійованим текстом замовлення. Схоже на вітрину стрітвір-магазину.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#fff;--ink:#111;--mute:#767676;--line:#e6e6e6;--tile:#f3f3f3;--sold:#c4c4c4} /* завжди білий фон і чорний текст, незалежно від темної теми */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Montserrat,Arial,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer;background:none;border:0;padding:0}
+b,strong{font-weight:600} /* виділення — напівжирне, не надто товсте */
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+h2.sec{font-size:17px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;margin:28px 0 14px}
+h2.sec::before{content:"";display:inline-block;width:7px;height:7px;background:var(--ink);margin-right:8px;vertical-align:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:60px}
+.bar button{width:44px;height:44px;display:grid;place-items:center}
+.bar svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.8}
+.logo{text-align:center;font-weight:900;font-size:26px;letter-spacing:.14em}
+.srch{display:none;padding-bottom:12px}
+.srch.on{display:block}
+.srch input{width:100%;height:44px;border:1px solid var(--ink);background:var(--bg);padding:0 14px;font-size:16px}
+</style>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <button id="menuBtn" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+      <div class="logo">VSOLO</div>
+      <button id="srchBtn" aria-label="Пошук"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></button>
+    </div>
+    <div class="srch" id="srch"><input id="q" type="search" placeholder="Бренд, назва або артикул" aria-label="Пошук"></div>
+  </div>
+</header>
+
+<style>
+.hero{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;aspect-ratio:3/4;background:var(--tile);display:grid;place-items:center;overflow:hidden}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#0007)}
+.slide .cap{z-index:1}
+.slide .cap{position:absolute;left:24px;bottom:40px;color:#fff;display:grid;gap:14px;justify-items:start}
+.slide .cap b{font-size:clamp(34px,9vw,52px);font-weight:500;line-height:1.05;text-shadow:0 1px 14px #0005}
+.slide .cap button{border:1.5px solid #fff;color:#fff;padding:12px 16px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center}
+.arr svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2}
+.arr.l{left:0}.arr.r{right:0}
+@media(min-width:760px){.hero{max-width:1200px;margin:16px auto 0;padding:0 16px}.arr{display:none}.slides{gap:2px}.slide{flex-basis:calc((100% - 4px)/3)}.slide .cap{left:20px;bottom:24px}.slide .cap b{font-size:clamp(26px,2.6vw,38px)}}
+</style>
+<section class="hero" aria-label="Бренди">
+  <div class="slides" id="slides"></div>
+  <button class="arr l" data-go="-1" aria-label="Попередній"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button class="arr r" data-go="1" aria-label="Наступний"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+</section>
+
+<style>
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.row .card{flex:0 0 42%;scroll-snap-align:start}
+@media(min-width:700px){.row .card{flex-basis:23%}}
+.card{text-align:left;display:flex;flex-direction:column;gap:8px}
+.ph{aspect-ratio:3/4;background:var(--tile);display:grid;place-items:center;position:relative;overflow:hidden}
+.ph svg{width:70%;height:auto}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:8px;left:8px;font-size:11px;font-weight:600;text-transform:uppercase;padding:3px 7px;background:var(--ink);color:var(--bg)}
+.tag.out{background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+.card .name{font-size:14px;font-weight:600;line-height:1.3}
+.card .sub{font-size:12px;color:var(--mute)}
+.card .price{font-size:14px;font-weight:600}
+.card.out .ph svg,.card.out .ph img{opacity:.4}
+.note{font-size:12px;color:var(--mute);margin:10px 0 0}
+.emptyBtn{display:inline-block;margin-top:14px;padding:12px 18px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+</style>
+<section class="wrap" id="newSec">
+  <h2 class="sec">Новинки</h2>
+  <div class="row" id="newRow"></div>
+</section>
+
+<style>
+.tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs button{flex:none;height:44px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);border-bottom:2px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.sz{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:16px}
+.sz button{flex:none;min-width:44px;height:36px;padding:0 10px;border:1px solid var(--line);font-size:13px;font-weight:600}
+.sz button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;padding-bottom:40px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
+.cnt{font-size:12px;color:var(--mute);margin:-4px 0 12px}
+</style>
+<section class="wrap" id="stock">
+  <h2 class="sec">В наявності</h2>
+  <div class="tabs" id="cats" role="group" aria-label="Категорія"></div>
+  <div class="sz" id="sizes" role="group" aria-label="Розмір"></div>
+  <div class="cnt" id="cnt"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+footer{background:#fff;color:#111;padding:28px 0 40px;border-top:1px solid #111}
+footer h3{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin:0 0 12px}
+footer details{border-top:1px solid #e6e6e6;padding:14px 0}
+footer summary{font-weight:600;font-size:14px;cursor:pointer}
+footer p{margin:8px 0 0;color:#555;font-size:14px}
+footer b{color:#111;font-weight:600}
+footer ol{margin:8px 0 0;padding-left:20px;color:#555;font-size:14px;display:grid;gap:4px}
+footer .lg{font-weight:900;letter-spacing:.14em;font-size:20px;margin-top:22px}
+</style>
+<footer id="info">
+  <div class="wrap">
+    <h3>Відповіді на запитання</h3>
+    <details><summary>Оформлення замовлення</summary><ol><li>Відкрий товар.</li><li>Обери розмір.</li><li>Натисни <b>«Написати менеджеру»</b>.</li><li>Обери <b>Telegram</b> або <b>Instagram</b>.</li><li>Встав <b>скопійований текст</b> замовлення в чат і надішли.</li></ol></details>
+    <details><summary>Доставка та оплата</summary><p>Відправка <b>1–2 дні</b>: <b>Нова Пошта</b> (передоплата 200 ₴, решта на пошті) або <b>Укрпошта</b> (повна оплата). Оплата на рахунок <b>ФОП</b>.</p></details>
+    <details><summary>Оригінальність</summary><p>Лише <b>оригінальні речі</b> з <b>США та Європи</b>.</p></details>
+    <details><summary>Соцмережі</summary><p>Telegram канал: <a href="https://t.me/vsolo_shop" style="color:#111">t.me/vsolo_shop</a><br>Instagram: <a href="https://instagram.com/vsolo.store" style="color:#111">@vsolo.store</a><br>TikTok: <a href="https://www.tiktok.com/@vsolostore" style="color:#111">www.tiktok.com/@vsolostore</a></p></details>
+    <div class="lg">VSOLO</div>
+  </div>
+</footer>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:20;display:none}
+.sheet.on{display:block}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.panel{position:absolute;inset:0;overflow:auto;background:var(--bg);padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:760px){.panel{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,94vw);max-height:92dvh}}
+.drawer .panel{inset:0 auto 0 0;width:min(320px,86vw);transform:none;max-height:none}
+.ptop{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 6px 0 16px;background:var(--bg);border-bottom:1px solid var(--line);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.ptop button{width:44px;height:44px;font-size:26px;line-height:1}
+#pSheet .ptop{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;height:60px;padding:0 6px}
+#pSheet .ptop span{grid-column:2;text-align:center;font-size:26px;font-weight:900;letter-spacing:.14em;text-transform:none}
+#pSheet .ptop button{grid-column:3}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--tile);width:100%;margin:0 auto;cursor:zoom-in}
+.gal>div{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:3/4;position:relative;display:grid;place-items:center;overflow:hidden}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.gal svg{width:62%}
+.dots{display:none}
+.dots i{width:18px;height:2px;background:var(--line)}
+.dots i.on{background:var(--ink)}
+.pd{padding:4px 16px 0;display:grid;gap:4px}
+.pd .brand{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.pd h3{margin:0;font-size:20px;font-weight:600;line-height:1.25}
+.pd .price{font-size:20px;font-weight:600;margin-top:4px}
+.pd .art{font-size:12px;color:var(--mute)}
+.lbl{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-top:18px;margin-bottom:6px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sizes button{min-width:54px;min-height:46px;padding:4px 12px;border:1px solid var(--line);font-weight:600;display:grid;place-items:center;line-height:1.15}
+.sizes small{font-size:11px;font-weight:500;opacity:.75}
+.sizes button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.sizes button:disabled{color:var(--sold);text-decoration:line-through;cursor:default}
+.cta{margin-top:18px;height:54px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em;width:100%}
+.cta:disabled{background:var(--line);color:var(--mute);cursor:default}
+.hint{font-size:12px;color:var(--mute);text-align:center;margin:8px 0 0}
+.tglink{display:block;margin-top:14px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.ch{display:grid;gap:10px;padding:16px}
+.msg{border:1px solid var(--line);background:var(--tile);padding:12px;font-size:14px;white-space:pre-wrap}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.go.tg{background:var(--ink);color:var(--bg)}
+.go.ig{border:1.5px solid var(--ink);color:var(--ink)}
+.go svg{width:20px;height:20px}
+.ghost{height:46px;border:1px solid var(--line);font-size:13px;font-weight:600}
+@media(min-width:760px){
+#pSheet .panel{width:min(1000px,94vw);display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start}
+#pSheet .ptop{grid-column:1/-1}
+#pSheet .gal{grid-column:1;grid-row:2;width:calc(min(80dvh - 90px,900px) * .75);margin:0}
+#pSheet .dots{display:none}
+#pSheet .pd{grid-column:2;grid-row:2/4;padding:24px 28px;align-content:start}
+}
+.menu{display:grid;padding:8px 0}
+.thumbs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 16px 0}
+.thumbs button{flex:0 0 64px;aspect-ratio:3/4;background:var(--tile);border:1px solid transparent;overflow:hidden;opacity:.6}
+.thumbs button[aria-current=true]{border-color:var(--ink);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.ptabs{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-top:22px}
+.ptabs button{flex:none;height:44px;font-size:13px;font-weight:600;color:var(--mute);border-bottom:2px solid transparent}
+.ptabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.pbody{padding-top:14px;font-size:14px;line-height:1.6}
+.pbody b{font-weight:600}.pbody p{margin:0 0 10px}.pbody ul{margin:0;padding-left:18px;display:grid;gap:8px}.pbody i{color:var(--mute)}
+#pArt2{margin-top:16px}
+.rel{padding:8px 16px 8px}.rel h2.sec{font-size:15px;margin:24px 0 12px}
+@media(min-width:760px){#pSheet .thumbs{grid-column:1;grid-row:3;padding:8px 0 16px;width:calc(min(80dvh - 90px,900px) * .75)}#pSheet .rel{grid-column:1/-1}}
+.pbody dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:14px 0 0;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+.pbody dt{color:var(--mute)}.pbody dd{margin:0;font-weight:500}
+.menu button{text-align:left;padding:14px 16px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;font-size:13px;font-weight:600;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+</style>
+<div class="sheet drawer" id="mSheet" role="dialog" aria-modal="true" aria-label="Меню">
+  <div class="dim" data-close></div>
+  <div class="panel">
+    <div class="ptop">Меню<button data-close aria-label="Закрити">×</button></div>
+    <div class="menu" id="menu"></div>
+  </div>
+</div>
+
+<div class="sheet" id="pSheet" role="dialog" aria-modal="true" aria-label="Товар">
+  <div class="dim" data-close></div>
+  <div class="panel">
+    <div class="ptop"><span>VSOLO</span><button data-close aria-label="Закрити">×</button></div>
+    <div class="gal" id="gal"></div>
+    <div class="dots" id="dots"></div>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="pd">
+      <div class="brand" id="pBrand"></div>
+      <h3 id="pName"></h3>
+      <div class="art" id="pArt"></div>
+      <div class="price" id="pPrice"></div>
+      <div class="lbl">Оберіть розмір</div>
+      <div class="sizes" id="pSizes"></div>
+      <button class="cta" id="cta" disabled>Оберіть розмір</button>
+      <p class="hint" id="soldHint">Закреслені розміри вже продані</p>
+      <a class="tglink" id="tgPost" target="_blank" rel="noopener">Живі фото та огляд у Telegram →</a>
+      <div class="ptabs" id="ptabs" role="tablist"></div>
+      <div class="pbody" id="pbody"></div>
+    </div>
+    <div class="rel" id="rel"></div>
+  </div>
+</div>
+
+<div class="sheet" id="cSheet" role="dialog" aria-modal="true" aria-label="Написати менеджеру">
+  <div class="dim" data-close></div>
+  <div class="panel">
+    <div class="ptop">Написати менеджеру<button data-close aria-label="Закрити">×</button></div>
+    <div class="ch">
+      <div class="pd" style="padding:0"><span class="art">Текст скопіюється автоматично — встав його в чат і надішли.</span></div>
+      <div class="msg" id="msg"></div>
+      <a class="go tg" id="goTg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.9zM9.7 14.6l-.4 4 -1.4-4.6 10.5-6.6z"/></svg>Telegram</a>
+      <a class="go ig" id="goIg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+      <button class="ghost" id="copy">Скопіювати текст ще раз</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="lb" id="lb" role="dialog" aria-label="Фото товару">
+  <div class="lbt" id="lbt"></div>
+  <div class="lbn" id="lbn"></div>
+  <button class="lbx" id="lbx" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <button class="lba l" data-lb="-1" aria-label="Попереднє фото"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button class="lba r" data-lb="1" aria-label="Наступне фото"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+</div>
+<style>
+.lb{position:fixed;inset:0;z-index:300;background:#fff;display:none}
+.lb.on{display:block}
+.lbt{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lbt::-webkit-scrollbar{display:none}
+.lbt>div{flex:0 0 100%;height:100%;scroll-snap-align:center;overflow:auto;display:flex;scrollbar-width:none}
+.lbt img{margin:auto;max-width:100%;max-height:100%;object-fit:contain;display:block;cursor:zoom-in;user-select:none}
+.lbt>div.z img{max-width:none;max-height:none;width:200%;flex:none;cursor:zoom-out}
+.lbx{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;width:44px;height:44px;display:grid;place-items:center;background:#fffc;border-radius:50%}
+.lbx svg,.lba svg{width:22px;height:22px;stroke:#111;fill:none;stroke-width:2}
+.lbn{position:absolute;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));font-size:13px;font-weight:600;background:#fffc;padding:4px 10px;border-radius:20px}
+.lba{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;display:none;place-items:center;background:#fffc;border-radius:50%}
+.lba.l{left:16px}.lba.r{right:16px}
+@media(hover:hover) and (min-width:760px){.lba{display:grid}}
+</style>
+
+<script type="module">
+{
+const CONTACT={tg:'vsolo_store',ig:'vsolo.store'};
+// Товари. sizes: 1 — є, 0 — продано. cm — довжина устілки. hero — фото для банера.
+const J=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const [RAW,SET]=await Promise.all([J('data/products.json').catch(()=>({products:[]})),J('data/settings.json').catch(()=>({}))]);
+const slug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'item';
+const fixPath=x=>String(x||'').replace(/^\/+/,'');
+const P=(RAW.products||[]).filter(p=>p&&p.show!==false&&p.brand&&p.name).map((p,i)=>{
+ const sz=(p.sizes||[]).filter(s=>s&&s.size!==''&&s.size!=null),photos=(p.photos||[]).map(x=>fixPath(typeof x==='object'?x.src||x.image:x)).filter(Boolean);
+ return {id:p.id?slug(p.id):slug(p.brand+'-'+p.name+'-'+(p.color||'')+'-'+i),brand:p.brand,name:p.name,color:p.color||'',cat:p.cat||'Одяг',price:+p.price||0,
+  sizes:Object.fromEntries(sz.map(s=>[String(s.size).trim(),+s.qty>0?+s.qty:0])),cm:Object.fromEntries(sz.filter(s=>s.cm).map(s=>[String(s.size).trim(),s.cm])),
+  sizeTBD:p.sizeTBD?1:0,isNew:1,imgs:photos.length?photos:null,type:'tee',c:'#222',hero:fixPath(p.hero)||photos[0]||'',tg:p.tg||'',tgText:p.tgText||'',
+  desc:p.desc||'',feats:((p.feats||[]).filter(Boolean)).length?(p.feats||[]).filter(Boolean):null}});
+// Умови магазину — чернетка, редагувати тут
+const LI=a=>'<ul>'+(a||[]).map(t=>'<li>'+rich(t).replace(/\n/g,'<br>')+'</li>').join('')+'</ul>';
+const INFO_=()=>[['Доставка і Оплата',LI(SET.delivery)],['Обмін і повернення',LI(SET.returns)]];
+const HERO=[...new Map(P.filter(p=>p.hero&&inStockAny(p)).map(p=>[p.brand,{brand:p.brand,img:p.hero}])).values()]; // один слайд на бренд, останній доданий товар
+function inStockAny(p){return !!p.sizeTBD||Object.values(p.sizes).some(Boolean)}
+const ART={
+ hoodie:c=>`<svg viewBox="0 0 100 100"><path d="M35 14q15 12 30 0l22 12 8 30-12 4v32H17V60L5 56l8-30z" fill="${c}"/><path d="M38 14q12 18 24 0" fill="none" stroke="#0003" stroke-width="3"/><path d="M36 66h28v14H36z" fill="#0002"/></svg>`,
+ tee:c=>`<svg viewBox="0 0 100 100"><path d="M36 16q14 8 28 0l24 12-8 16-10-4v48H30V40l-10 4-8-16z" fill="${c}"/><path d="M44 17v10h12V17" fill="none" stroke="#fff5" stroke-width="2"/></svg>`,
+ jacket:c=>`<svg viewBox="0 0 100 100"><path d="M34 12h32l22 14 8 34-12 3v31H16V63L4 60l8-34z" fill="${c}"/><path d="M50 14v80" stroke="#0004" stroke-width="2"/><circle cx="24" cy="40" r="4" fill="#0005"/></svg>`,
+ shoe:c=>`<svg viewBox="0 0 100 60"><path d="M6 42q0-18 10-22l18-4 14 10 30 6q16 4 16 14v6H6z" fill="${c}"/><path d="M6 46h88v6H6z" fill="#fff" stroke="#0002"/><path d="M40 22l6 10M46 20l6 10" stroke="#0004" stroke-width="2"/><path d="M58 36q14-2 22 6" fill="none" stroke="#0003" stroke-width="3"/></svg>`,
+ cap:c=>`<svg viewBox="0 0 100 80"><path d="M14 64q0-48 36-48t36 48z" fill="${c}"/><path d="M10 58h80v12H10z" fill="${c}" stroke="#0003"/><circle cx="50" cy="13" r="6" fill="${c}"/></svg>`,
+ bag:c=>`<svg viewBox="0 0 100 90"><path d="M20 10q30-8 60 0" fill="none" stroke="${c}" stroke-width="4"/><rect x="14" y="34" width="72" height="48" rx="10" fill="${c}"/><rect x="26" y="46" width="48" height="6" rx="3" fill="#fff3"/></svg>`
+};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); // **текст** у описах = жирний
+const uah=n=>n.toLocaleString('uk-UA')+' ₴';
+const inStock=p=>Object.entries(p.sizes).filter(([,v])=>v).map(([k])=>k);
+const pic=(p,k=0)=>p.imgs?`<img src="${esc(p.imgs[k])}" alt="${esc(p.brand+' '+p.name)}" loading="lazy">`:ART[p.type](p.c);
+let cat='Усі',size='',brand='',cur=null,pick='';
+
+const card=p=>{const s=inStock(p),out=!inStockAny(p);return `<button class="card${out?' out':''}" data-id="${p.id}"><div class="ph">${pic(p)}${out?'<span class="tag out">Продано</span>':''}</div><span class="name">${esc(p.brand)} ${esc(p.name)}</span><span class="sub">${esc(p.color)}${out?'':' · '+(p.sizeTBD?'розмір уточнюйте':esc(s.join(', ')))}</span><span class="price">${uah(p.price)}</span></button>`};
+
+if(!HERO.length)document.querySelector('.hero').style.display='none';
+if(HERO.length<2)document.querySelectorAll('.arr').forEach(a=>a.style.display='none');
+$('slides').innerHTML=HERO.map(h=>`<div class="slide"><img src="${esc(h.img)}" alt="${esc(h.brand)}"><div class="cap"><b>${esc(h.brand)}</b><button data-brand="${esc(h.brand)}">Переглянути</button></div></div>`).join('');
+// Новинки: 4 останні додані; блок з'являється, коли в наявності більше 8 речей (поки товарів мало — він лише дублює каталог)
+const NEW=P.filter(p=>p.isNew&&inStockAny(p)).reverse().slice(0,4);
+if(NEW.length&&P.filter(inStockAny).length>8)$('newRow').innerHTML=NEW.map(card).join('');else $('newSec').style.display='none';
+
+const cats=['Усі',...new Set(P.map(p=>p.cat))];
+const SZ={'Одяг':['XS','S','M','L','XL','XXL'],'Взуття':['39','40','41','42','43','44','45'],'Аксесуари':[]};
+const ORDER=[...SZ['Одяг'],...SZ['Взуття']];
+// у фільтрі лише розміри, які є в наявності (з'являються автоматично, коли додаємо товар)
+const sizesFor=c=>{const have=new Set(P.filter(p=>c==='Усі'||p.cat===c).flatMap(inStock));return [...ORDER.filter(x=>have.has(x)),...[...have].filter(x=>!ORDER.includes(x)&&x!=='One size')]};
+$('menu').innerHTML=cats.map(c=>`<button data-mcat="${esc(c)}">${c==='Усі'?'Уся наявність':esc(c)}</button>`).join('')+'<button data-info>Відповіді на запитання</button>';
+function chips(){
+ $('cats').innerHTML=cats.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===cat&&!brand}">${esc(c)}</button>`).join('')+(brand?`<button data-cat="Усі" aria-pressed="true">${esc(brand)} ×</button>`:'');
+ const sizes=sizesFor(cat);if(!sizes.includes(size))size='';
+ $('sizes').style.display=sizes.length?'':'none';
+ $('sizes').innerHTML=`<button data-size="" aria-pressed="${!size}">Усі розміри</button>`+sizes.map(s=>`<button data-size="${esc(s)}" aria-pressed="${s===size}">${esc(s)}</button>`).join('');
+}
+function render(){
+ const q=$('q').value.trim().toLowerCase();
+ const list=P.filter(p=>(cat==='Усі'||p.cat===cat)&&(!brand||p.brand===brand)&&(!size||p.sizes[size])&&(!q||(p.brand+' '+p.name+' '+p.art).toLowerCase().includes(q)));
+ list.sort((a,b)=>inStockAny(b)-inStockAny(a));
+ $('cnt').textContent='Товарів: '+list.length;
+ $('grid').innerHTML=list.length?list.map(card).join(''):`<div class="empty"><b>Зараз такого немає в наявності.</b><br>Напишіть нам — підберемо або привеземо під замовлення.<br><a class="emptyBtn" href="https://t.me/${CONTACT.tg}" target="_blank" rel="noopener">Написати в Telegram</a></div>`;
+}
+function toStock(){chips();render();$('stock').scrollIntoView({behavior:'smooth'})}
+function open(id){
+ cur=P.find(p=>p.id===id);if(!cur)return;pick='';
+ const views=cur.imgs||[0];
+ $('gal').innerHTML=views.map((_,k)=>`<div>${pic(cur,k)}</div>`).join('');
+ $('gal').scrollLeft=0;
+ $('dots').innerHTML=views.length<2?'':views.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('');
+ $('pBrand').textContent=cur.brand;$('pName').textContent=cur.name;$('pPrice').textContent=uah(cur.price);$('pArt').textContent=cur.color;
+ $('pSizes').innerHTML=Object.entries(cur.sizes).map(([k,v])=>`<button data-s="${esc(k)}" aria-pressed="false" ${v?'':'disabled'}>${esc(k)}${cur.cm?.[k]?`<small>${esc(cur.cm[k])}</small>`:''}</button>`).join('');
+ const ks=Object.keys(cur.sizes);if(ks.length===1&&cur.sizes[ks[0]])pick=ks[0];
+ if(cur.sizeTBD){pick='уточнити в менеджера';$('pSizes').innerHTML='<p class="hint" style="text-align:left;margin:0">Актуальний розмір уточнюйте в менеджера.</p>'}
+ $('pSheet').querySelector('.lbl').textContent=cur.sizeTBD?'Розмір':'Оберіть розмір';
+ $('soldHint').style.display=(!cur.sizeTBD&&Object.values(cur.sizes).some(v=>!v))?'':'none';
+ $('tgPost').style.display=cur.tg?'':'none';if(cur.tg){$('tgPost').href=cur.tg;$('tgPost').textContent=cur.tgText||SET.tgText||'Живі фото та огляд у Telegram →'}
+ const tabs=[...(cur.desc||cur.specs?[['Опис',(cur.desc?`<p>${rich(cur.desc)}</p>`:'')+(cur.feats?`<ul>${cur.feats.map(f=>`<li>${rich(f)}</li>`).join('')}</ul>`:'')+(cur.specs?`<dl>${cur.specs.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:'')]]:[]),...INFO_()];
+ $('ptabs').innerHTML=tabs.map(([t],k)=>`<button role="tab" data-tab="${k}" aria-selected="${!k}">${esc(t)}</button>`).join('');
+ $('pbody').innerHTML=tabs[0][1];$('pbody')._t=tabs;
+ $('thumbs').innerHTML=views.length<2?'':views.map((_,k)=>`<button data-th="${k}" aria-current="${!k}" aria-label="Фото ${k+1}">${pic(cur,k)}</button>`).join('');
+ const rel=P.filter(p=>p.id!==cur.id&&inStockAny(p)).sort((a,b)=>(b.cat===cur.cat)-(a.cat===cur.cat)).slice(0,8);
+ $('rel').innerHTML=rel.length?`<h2 class="sec">Вам може сподобатись</h2><div class="row">${rel.map(card).join('')}</div>`:'';
+ $('pSheet').querySelector('.panel').scrollTop=0;
+ syncPick();show('pSheet');
+ if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+}
+function syncPick(){
+ for(const b of $('pSizes').children)b.setAttribute('aria-pressed',b.dataset.s===pick);
+ const any=inStockAny(cur);
+ $('cta').disabled=!pick;$('cta').textContent=!any?'Немає в наявності':pick?'Написати менеджеру':'Оберіть розмір';
+}
+function text(){
+ const onClaude=/claudeusercontent|claude\.ai/.test(location.hostname);
+ const link=(onClaude?'https://claude.ai/artifact/KeaMqpoaUCrkLpBvdvCYzu':location.origin+location.pathname)+'#'+cur.id; // на власному домені — його адреса
+ return `Доброго дня! Хочу замовити:\n${cur.brand} ${cur.name} (${cur.color})\nРозмір: ${pick}${cur.cm?.[pick]?' ('+cur.cm[pick]+')':''}\nЦіна: ${uah(cur.price)}\n${link}`;
+}
+function chooser(){
+ const t=text();$('msg').textContent=t;
+ $('goTg').href='https://t.me/'+CONTACT.tg+'?text='+encodeURIComponent(t);
+ $('goIg').style.display=CONTACT.ig?'':'none';
+ if(CONTACT.ig)$('goIg').href='https://ig.me/m/'+CONTACT.ig;
+ show('cSheet');
+}
+let tt;
+async function copy(){try{await navigator.clipboard.writeText(text());toastMsg('Текст скопійовано — вставте його в чат')}catch(e){toastMsg('Не вдалося скопіювати — виділіть текст вручну')}}
+function toastMsg(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2600)}
+function show(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
+function hide(el){el.classList.remove('on');if(!document.querySelector('.sheet.on')){document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search)}}
+function slide(d){const s=$('slides'),n=HERO.length,w=s.children[0].getBoundingClientRect().width||s.clientWidth,k=(Math.round(s.scrollLeft/w)+d+n)%n;s.children[k].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a,.dim');if(!t)return;
+ const d=t.dataset;
+ if(d.cat!==undefined){cat=d.cat;brand='';chips();render()}
+ else if(d.size!==undefined){size=d.size;chips();render()}
+ else if(d.brand!==undefined){brand=d.brand;cat='Усі';toStock()}
+ else if(d.mcat!==undefined){cat=d.mcat;brand='';hide($('mSheet'));toStock()}
+ else if(d.info!==undefined){hide($('mSheet'));$('info').scrollIntoView({behavior:'smooth'})}
+ else if(d.go)slide(+d.go);
+ else if(d.id)open(d.id);
+ else if(d.s!==undefined){pick=d.s;syncPick()}
+ else if(d.tab!==undefined){const T=$('pbody')._t;$('pbody').innerHTML=T[+d.tab][1];for(const b of $('ptabs').children)b.setAttribute('aria-selected',b===t)}
+ else if(d.th!==undefined){const g=$('gal');g.scrollTo({left:g.clientWidth*(+d.th),behavior:'smooth'})}
+ else if(t.id==='cta')chooser();
+ else if(t.id==='goTg'||t.id==='goIg'||t.id==='copy')copy();
+ else if(t.id==='menuBtn')show('mSheet');
+ else if(t.id==='srchBtn'){$('srch').classList.toggle('on');if($('srch').classList.contains('on'))$('q').focus()}
+ else if(d.close!==undefined)hide(t.closest('.sheet'));
+});
+$('q').addEventListener('input',()=>{render();if($('q').value)$('stock').scrollIntoView({block:'start'})});
+$('gal').addEventListener('scroll',()=>{const g=$('gal'),k=Math.round(g.scrollLeft/g.clientWidth);[...$('dots').children].forEach((x,j)=>x.classList.toggle('on',j===k));[...$('thumbs').children].forEach((x,j)=>x.setAttribute('aria-current',j===k))});
+
+function lbIdx(){const t=$('lbt');return Math.round(t.scrollLeft/t.clientWidth)}
+function lbNum(){const n=$('lbt').children.length;$('lbn').textContent=(lbIdx()+1)+' / '+n;$('lbn').style.display=n>1?'':'none'}
+function lbOpen(k){if(!cur||!cur.imgs)return;const t=$('lbt');t.innerHTML=cur.imgs.map(src=>`<div><img src="${esc(src)}" alt="${esc(cur.brand+' '+cur.name)}"></div>`).join('');$('lb').classList.add('on');t.scrollLeft=t.clientWidth*k;lbNum()}
+function lbClose(){const k=lbIdx();$('lb').classList.remove('on');const g=$('gal');g.scrollLeft=g.clientWidth*k}
+function lbGo(d){const t=$('lbt'),n=t.children.length,k=(lbIdx()+d+n)%n;t.querySelectorAll('.z').forEach(x=>x.classList.remove('z'));t.scrollTo({left:t.clientWidth*k,behavior:'smooth'})}
+$('gal').addEventListener('click',()=>{const g=$('gal');lbOpen(Math.round(g.scrollLeft/g.clientWidth))});
+$('lbx').addEventListener('click',lbClose);
+$('lb').addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b){lbGo(+b.dataset.lb);return}const im=e.target.closest('.lbt img');if(im){const box=im.parentElement,on=!box.classList.contains('z');box.classList.toggle('z',on);if(on){const r=im.getBoundingClientRect();box.scrollLeft=(box.scrollWidth-box.clientWidth)*((e.clientX-r.left)/r.width);box.scrollTop=(box.scrollHeight-box.clientHeight)*((e.clientY-r.top)/r.height)}}else if(e.target.closest('.lbt>div'))lbClose()});
+$('lbt').addEventListener('scroll',()=>{lbNum();const k=lbIdx();[...$('lbt').children].forEach((x,j)=>{if(j!==k)x.classList.remove('z')})});
+addEventListener('keydown',e=>{if($('lb').classList.contains('on')){if(e.key==='Escape')lbClose();else if(e.key==='ArrowLeft')lbGo(-1);else if(e.key==='ArrowRight')lbGo(1);return}if(e.key==='Escape'){const s=[...document.querySelectorAll('.sheet.on')].pop();if(s)hide(s)}});
+addEventListener('claude:export',e=>e.detail.setRows('#grid',P.map(p=>({'Артикул':p.art,'Бренд':p.brand,'Назва':p.name,'Колір':p.color,'Категорія':p.cat,'Ціна':uah(p.price),'В наявності':p.sizeTBD?'розмір уточнюється':inStock(p).join(', ')||'продано'}))));
+chips();render();
+const h=location.hash.slice(1);if(h)open(h);
+}
+</script>
+</body>
+</html>
