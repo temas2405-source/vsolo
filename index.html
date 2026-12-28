@@ -91,6 +91,10 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .card .name{font-size:14px;font-weight:600;line-height:1.3}
 .card .sub{font-size:12px;color:var(--mute)}
 .card .price{font-size:14px;font-weight:600}
+.szs{display:flex;flex-wrap:wrap;gap:5px}
+.szs b{border:1.5px solid var(--ink);padding:3px 7px;min-width:30px;text-align:center;font-size:12px;font-weight:700;line-height:1.2}
+.left{color:#f05a1a;font-size:12px;font-weight:600}
+#pLeft{margin:10px 0 14px;font-size:13px}
 .card.out .ph svg,.card.out .ph img{opacity:.4}
 .note{font-size:12px;color:var(--mute);margin:10px 0 0}
 .emptyBtn{display:inline-block;margin-top:14px;padding:12px 18px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
@@ -168,7 +172,7 @@ footer .lg{font-weight:900;letter-spacing:.14em;font-size:20px;margin-top:22px}
 .pd .art{font-size:12px;color:var(--mute)}
 .lbl{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-top:18px;margin-bottom:6px}
 .sizes{display:flex;flex-wrap:wrap;gap:8px}
-.sizes button{min-width:54px;min-height:46px;padding:4px 12px;border:1px solid var(--line);font-weight:600;display:grid;place-items:center;line-height:1.15}
+.sizes button{min-width:54px;min-height:46px;padding:4px 12px;border:1.5px solid var(--ink);font-weight:700;display:grid;place-items:center;line-height:1.15}
 .sizes small{font-size:11px;font-weight:500;opacity:.75}
 .sizes button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .sizes button:disabled{color:var(--sold);text-decoration:line-through;cursor:default}
@@ -231,6 +235,7 @@ footer .lg{font-weight:900;letter-spacing:.14em;font-size:20px;margin-top:22px}
       <div class="price" id="pPrice"></div>
       <div class="lbl">Оберіть розмір</div>
       <div class="sizes" id="pSizes"></div>
+      <p class="left" id="pLeft"></p>
       <button class="cta" id="cta" disabled>Оберіть розмір</button>
       <p class="hint" id="soldHint">Закреслені розміри вже продані</p>
       <a class="tglink" id="tgPost" target="_blank" rel="noopener">Живі фото та огляд у Telegram →</a>
@@ -310,10 +315,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const rich=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); // **текст** у описах = жирний
 const uah=n=>n.toLocaleString('uk-UA')+' ₴';
 const inStock=p=>Object.entries(p.sizes).filter(([,v])=>v).map(([k])=>k);
+const left=(p,k)=>k?(+p.sizes[k]||0):Object.values(p.sizes).reduce((a,v)=>a+(+v||0),0);
 const pic=(p,k=0)=>p.imgs?`<img src="${esc(p.imgs[k])}" alt="${esc(p.brand+' '+p.name)}" loading="lazy">`:ART[p.type](p.c);
 let cat='Усі',size='',brand='',cur=null,pick='';
 
-const card=p=>{const s=inStock(p),out=!inStockAny(p);return `<button class="card${out?' out':''}" data-id="${p.id}"><div class="ph">${pic(p)}${out?'<span class="tag out">Продано</span>':''}</div><span class="name">${esc(p.brand)} ${esc(p.name)}</span><span class="sub">${esc(p.color)}${out?'':' · '+(p.sizeTBD?'розмір уточнюйте':esc(s.join(', ')))}</span><span class="price">${uah(p.price)}</span></button>`};
+const card=p=>{const s=inStock(p),out=!inStockAny(p);return `<button class="card${out?' out':''}" data-id="${p.id}"><div class="ph">${pic(p)}${out?'<span class="tag out">Продано</span>':''}</div><span class="name">${esc(p.brand)} ${esc(p.name)}</span>${out?'':p.sizeTBD?'<span class="sub">розмір уточнюйте</span>':`<span class="szs">${s.map(x=>`<b>${esc(x)}</b>`).join('')}</span><span class="left">Залишилось ${left(p)} шт.</span>`}<span class="price">${uah(p.price)}</span></button>`};
 
 if(!HERO.length)document.querySelector('.hero').style.display='none';
 if(HERO.length<2)document.querySelectorAll('.arr').forEach(a=>a.style.display='none');
@@ -348,7 +354,7 @@ function open(id){
  $('gal').innerHTML=views.map((_,k)=>`<div>${pic(cur,k)}</div>`).join('');
  $('gal').scrollLeft=0;
  $('dots').innerHTML=views.length<2?'':views.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('');
- $('pBrand').textContent=cur.brand;$('pName').textContent=cur.name;$('pPrice').textContent=uah(cur.price);$('pArt').textContent=cur.color;
+ $('pBrand').textContent=cur.brand;$('pName').textContent=cur.name;$('pPrice').textContent=uah(cur.price);$('pArt').textContent='';$('pArt').style.display='none';
  $('pSizes').innerHTML=Object.entries(cur.sizes).map(([k,v])=>`<button data-s="${esc(k)}" aria-pressed="false" ${v?'':'disabled'}>${esc(k)}${cur.cm?.[k]?`<small>${esc(cur.cm[k])}</small>`:''}</button>`).join('');
  const ks=Object.keys(cur.sizes);if(ks.length===1&&cur.sizes[ks[0]])pick=ks[0];
  if(cur.sizeTBD){pick='уточнити в менеджера';$('pSizes').innerHTML='<p class="hint" style="text-align:left;margin:0">Актуальний розмір уточнюйте в менеджера.</p>'}
@@ -368,6 +374,7 @@ function open(id){
 function syncPick(){
  for(const b of $('pSizes').children)b.setAttribute('aria-pressed',b.dataset.s===pick);
  const any=inStockAny(cur);
+ const n=cur.sizeTBD?0:left(cur,cur.sizes[pick]!==undefined?pick:'');$('pLeft').textContent=n?`Залишилось ${n} шт.`:'';$('pLeft').style.display=n?'':'none';
  $('cta').disabled=!pick;$('cta').textContent=!any?'Немає в наявності':pick?'Написати менеджеру':'Оберіть розмір';
 }
 function text(){
