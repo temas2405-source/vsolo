@@ -93,6 +93,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .card .price{font-size:14px;font-weight:600}
 .szs{display:flex;flex-wrap:wrap;gap:5px}
 .szs b{border:1.5px solid var(--ink);padding:3px 7px;min-width:30px;text-align:center;font-size:12px;font-weight:700;line-height:1.2}
+.szs b small{display:block;font-size:10px;font-weight:500;color:var(--mute)}
 .left{color:#f05a1a;font-size:12px;font-weight:600}
 #pLeft{margin:10px 0 14px;font-size:13px}
 .card.out .ph svg,.card.out .ph img{opacity:.4}
@@ -319,7 +320,7 @@ const left=(p,k)=>k?(+p.sizes[k]||0):Object.values(p.sizes).reduce((a,v)=>a+(+v|
 const pic=(p,k=0)=>p.imgs?`<img src="${esc(p.imgs[k])}" alt="${esc(p.brand+' '+p.name)}" loading="lazy">`:ART[p.type](p.c);
 let cat='Усі',size='',brand='',cur=null,pick='';
 
-const card=p=>{const s=inStock(p),out=!inStockAny(p);return `<button class="card${out?' out':''}" data-id="${p.id}"><div class="ph">${pic(p)}${out?'<span class="tag out">Продано</span>':''}</div><span class="name">${esc(p.brand)} ${esc(p.name)}</span>${out?'':p.sizeTBD?'<span class="sub">розмір уточнюйте</span>':`<span class="szs">${s.map(x=>`<b>${esc(x)}</b>`).join('')}</span><span class="left">Залишилось ${left(p)} шт.</span>`}<span class="price">${uah(p.price)}</span></button>`};
+const card=p=>{const s=inStock(p),out=!inStockAny(p);return `<button class="card${out?' out':''}" data-id="${p.id}"><div class="ph">${pic(p)}${out?'<span class="tag out">Продано</span>':''}</div><span class="name">${esc(p.brand)} ${esc(p.name)}</span>${out?'':p.sizeTBD?'<span class="sub">розмір уточнюйте</span>':`<span class="szs">${s.map(x=>`<b>${esc(x)}${p.cm?.[x]?`<small>${esc(p.cm[x])}</small>`:''}</b>`).join('')}</span><span class="left">Залишилось ${left(p)} шт.</span>`}<span class="price">${uah(p.price)}</span></button>`};
 
 if(!HERO.length)document.querySelector('.hero').style.display='none';
 if(HERO.length<2)document.querySelectorAll('.arr').forEach(a=>a.style.display='none');
