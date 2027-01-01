@@ -238,7 +238,7 @@ footer .lg{font-weight:900;letter-spacing:.14em;font-size:20px;margin-top:22px}
       <p class="left" id="pLeft"></p>
       <button class="cta" id="cta" disabled>Оберіть розмір</button>
       <p class="hint" id="soldHint">Закреслені розміри вже продані</p>
-      <a class="tglink" id="tgPost" target="_blank" rel="noopener">Живі фото та огляд у Telegram →</a>
+      <a class="tglink" id="tgPost" target="_blank" rel="noopener">Живі фото та відео у Telegram →</a>
       <div class="ptabs" id="ptabs" role="tablist"></div>
       <div class="pbody" id="pbody"></div>
     </div>
@@ -360,7 +360,7 @@ function open(id){
  if(cur.sizeTBD){pick='уточнити в менеджера';$('pSizes').innerHTML='<p class="hint" style="text-align:left;margin:0">Актуальний розмір уточнюйте в менеджера.</p>'}
  $('pSheet').querySelector('.lbl').textContent=cur.sizeTBD?'Розмір':'Оберіть розмір';
  $('soldHint').style.display=(!cur.sizeTBD&&Object.values(cur.sizes).some(v=>!v))?'':'none';
- $('tgPost').style.display=cur.tg?'':'none';if(cur.tg){$('tgPost').href=cur.tg;$('tgPost').textContent=cur.tgText||SET.tgText||'Живі фото та огляд у Telegram →'}
+ $('tgPost').style.display=cur.tg?'':'none';if(cur.tg){$('tgPost').href=cur.tg;$('tgPost').textContent=cur.tgText||SET.tgText||'Живі фото та відео у Telegram →'}
  const tabs=[...(cur.desc||cur.specs?[['Опис',(cur.desc?`<p>${rich(cur.desc)}</p>`:'')+(cur.feats?`<ul>${cur.feats.map(f=>`<li>${rich(f)}</li>`).join('')}</ul>`:'')+(cur.specs?`<dl>${cur.specs.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:'')]]:[]),...INFO_()];
  $('ptabs').innerHTML=tabs.map(([t],k)=>`<button role="tab" data-tab="${k}" aria-selected="${!k}">${esc(t)}</button>`).join('');
  $('pbody').innerHTML=tabs[0][1];$('pbody')._t=tabs;
